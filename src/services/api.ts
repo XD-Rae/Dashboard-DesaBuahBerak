@@ -47,8 +47,11 @@ class NetworkError extends Error {
   }
 }
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3008";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "https://api-buah-berak.garnusa.com";
 const DEFAULT_TIMEOUT = 30000;
+
+// http://localhost:3008
+// https://api-buah-berak.garnusa.com
 
 // Remove id fields before sending to API
 const sanitizeData = (data: any) => {
@@ -154,7 +157,7 @@ export const suratKeluarAPI = {
     const body = prepareRequestData(data);
 
     const response = await axios.post<APIResponse<SURAT_KELUAR>>(
-      "http//localhost:3008/api/surat-keluar/create",
+      "https://api-buah-berak.garnusa.com/api/surat-keluar/create",
       body,
       {
         withCredentials: true,
@@ -170,7 +173,7 @@ export const suratKeluarAPI = {
     const body = prepareRequestData(data);
 
     const response = await axios.put<APIResponse<SURAT_KELUAR>>(
-      `http//localhost:3008/api/surat-keluar/edit/${id}`,
+      `https://api-buah-berak.garnusa.com/api/surat-keluar/edit/${id}`,
       body,
       {
         withCredentials: true,
@@ -220,7 +223,7 @@ export const suratMasukAPI = {
     const body = prepareRequestData(data);
 
     const response = await axios.post<APIResponse<SURAT_MASUK>>(
-      "http//localhost:3008/api/surat-masuk/create",
+      "https://api-buah-berak.garnusa.com/api/surat-masuk/create",
       body,
       {
         withCredentials: true,
@@ -236,7 +239,7 @@ export const suratMasukAPI = {
     const body = prepareRequestData(data);
 
     const response = await axios.put<APIResponse<SURAT_MASUK>>(
-      `http//localhost:3008/api/surat-masuk/edit/${id}`,
+      `https://api-buah-berak.garnusa.com/api/surat-masuk/edit/${id}`,
       body,
       {
         withCredentials: true,
